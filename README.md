@@ -55,10 +55,21 @@ Ciphertext berupa byte biner kemudian diubah menjadi Base64 agar dapat disimpan 
 Pastikan database `stream_xor_crud` sudah dibuat terlebih dahulu, kemudian jalankan:
 
 ```bash
-mysql -u root -p stream_xor_crud < database.sql
+mysql -u root stream_xor_crud < database.sql
 ```
 
 Jika MySQL lokal tidak menggunakan password, hilangkan `-p` dari perintah tersebut.
+
+2. Pilih tab **Import**.
+3. Pilih file `database.sql` dari folder proyek.
+4. Klik **Import/Go**.
+
+### Melalui terminal (opsional)
+```bash
+mysql -u root < database.sql
+```
+Jika MySQL lokal tidak menggunakan password, hilangkan `-p` atau tekan Enter saat diminta.
+
 
 ## Konfigurasi koneksi
 Buka `config.php`, sesuaikan bagian berikut dengan konfigurasi MySQL lokal:
@@ -133,3 +144,16 @@ git push origin main
 ```
 
 Pastikan seluruh file program, file `database.sql`, dan `README.md` sudah tersedia di repository GitHub.
+
+Jalankan dari direktori proyek:
+
+```bash
+git init
+git add .
+git commit -m "Membuat aplikasi CRUD MySQL dengan Stream XOR"
+git branch -M main
+git remote add origin https://github.com/USERNAME/stream-xor-crud.git
+git push -u origin main
+```
+
+Ganti `USERNAME` dengan username GitHub dan buat repository kosong bernama `stream-xor-crud` terlebih dahulu. Jangan mengunggah kredensial database atau kunci rahasia untuk penggunaan nyata.
